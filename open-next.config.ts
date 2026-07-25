@@ -1,18 +1,9 @@
+import { defineCloudflareConfig } from "@opennextjs/cloudflare";
+
 /**
- * OpenNext Cloudflare configuration for Next.js on Cloudflare Pages / Workers.
+ * OpenNext Cloudflare config.
  * @see https://opennext.js.org/cloudflare
  */
-const config = {
-  default: {
-    override: {
-      wrapper: "cloudflare-node",
-      converter: "edge",
-      incrementalCache: "dummy",
-      tagCache: "dummy",
-      queue: "dummy",
-    },
-  },
-  edgeExternals: ["node:crypto"],
-};
-
-export default config;
+export default defineCloudflareConfig({
+  // Use dummy caches for first deploy; switch to R2 / KV later for ISR.
+});

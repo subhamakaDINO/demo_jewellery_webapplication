@@ -42,16 +42,22 @@ The app runs fully with mock product data out of the box. Supabase and payments 
 
 ---
 
-## Scripts
+## Cloudflare Pages / Workers
 
-| Command | Description |
+Deploy fails if Cloudflare only runs `wrangler deploy` without OpenNext build.
+
+**Dashboard → Settings → Build**
+
+| Field | Value |
 |---|---|
-| `npm run dev` | Local development (Turbopack) |
-| `npm run build` | Production Next.js build |
-| `npm run start` | Serve production build |
-| `npm run lint` | ESLint |
-| `npm run preview` | OpenNext Cloudflare local preview |
-| `npm run deploy` | Build + deploy to Cloudflare |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+| Non-production deploy | `npx opennextjs-cloudflare upload` |
+
+Local: `npm run deploy`
+
+Full guide: [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md)
+
 
 ---
 
