@@ -44,19 +44,12 @@ The app runs fully with mock product data out of the box. Supabase and payments 
 
 ## Cloudflare Pages / Workers
 
-Deploy fails if Cloudflare only runs `wrangler deploy` without OpenNext build.
+`npm run build` now runs the **OpenNext Cloudflare** adapter (creates `.open-next/`),
+so Cloudflare’s default `npm run build` + `npx wrangler deploy` works.
 
-**Dashboard → Settings → Build**
+Push this change and retry the deployment.
 
-| Field | Value |
-|---|---|
-| Build command | `npx opennextjs-cloudflare build` |
-| Deploy command | `npx opennextjs-cloudflare deploy` |
-| Non-production deploy | `npx opennextjs-cloudflare upload` |
-
-Local: `npm run deploy`
-
-Full guide: [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md)
+Optional ideal dashboard settings and troubleshooting: [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md)
 
 
 ---

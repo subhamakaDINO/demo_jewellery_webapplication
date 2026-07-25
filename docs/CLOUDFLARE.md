@@ -1,54 +1,54 @@
 # Cloudflare deployment — AURELIA
 
-## Why the deploy failed
+## Root cause of the error
 
-Cloudflare ran **`wrangler deploy`** (or OpenNext deploy) **without** first running:
-
-```bash
-opennextjs-cloudflare build
+```
+ERROR Could not find compiled Open Next config, did you run the build command?
 ```
 
-That build creates `.open-next/` (including the compiled OpenNext config). Without it you get:
+Cloudflare’s default **Deploy command** is `npx wrangler deploy`. That expects
+`.open-next/.build/open-next.config.edge.mjs` from an OpenNext build.
 
-> Could not find compiled Open Next config, did you run the build command?
+If **Build command** is only `next build` / `npm run build` (old), that file is never created.
 
-## Fix in Cloudflare dashboard
+## Fix (already in this repo)
 
-Workers / Pages → your project → **Settings → Build**
+`package.json` now uses:
 
-Set exactly:
+```json
+"build": "opennextjs-cloudflare build"
+```
+
+with `open-next.config.ts` setting `buildCommand: "npx next build"` so OpenNext
+does not call `npm run build` recursively.
+
+With Cloudflare defaults:
+
+| Field | Value (default / recommended) |
+|---|---|
+| **Build command** | `npm run build` |
+| **Deploy command** | `npx wrangler deploy` |
+| **Non-production deploy** | `npx opennextjs-cloudflare upload` *(preferred)* or leave default |
+
+Commit, push, and **Retry deployment**.
+
+## Ideal Cloudflare settings (optional)
 
 | Field | Value |
 |---|---|
-| **Build command** | `npx opennextjs-cloudflare build` |
-| **Deploy command** | `npx opennextjs-cloudflare deploy` |
-| **Non-production branch deploy** | `npx opennextjs-cloudflare upload` |
-| **Root directory** | `/` (repo root) |
-| **Node version** | `20` or higher |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+| Non-production | `npx opennextjs-cloudflare upload` |
+| Node.js version | `20`+ |
 
-Do **not** use:
-
-- Build: `npm run build` alone (that only runs `next build`)
-- Deploy: `npx wrangler deploy` alone (skips / assumes OpenNext output)
-
-## Local deploy
+## Local
 
 ```bash
-npm install
-npm run deploy
+npm run build          # OpenNext → .open-next/
+npm run deploy         # build + deploy
+npm run preview        # local Workers preview
+npm run build:next     # Next-only build (no Cloudflare adapter)
 ```
-
-That runs OpenNext build + deploy in one step.
-
-## Scripts
-
-| Script | What it does |
-|---|---|
-| `npm run build` | Next.js build only (used internally by OpenNext) |
-| `npm run build:cloudflare` | Full OpenNext Cloudflare adapter build → `.open-next/` |
-| `npm run deploy` | OpenNext build + production deploy |
-| `npm run upload` | OpenNext build + version upload (preview branches) |
-| `npm run preview` | OpenNext build + local Workers preview |
 
 ## Env vars
 
